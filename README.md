@@ -1,2 +1,27 @@
-# weather-api-challenge
-This is for week 1 day 1 challenge of prompting a user for a city and using an API call to display the weather for that city.
+# Weather App
+
+This program asks the user for a city and displays its current temperature, humidity, and weather description using the OpenWeather API.
+
+## Setup
+
+Install the required packages:
+
+```bash
+pip install requests python-dotenv
+```
+
+Create a `.env` file and add your API key:
+
+```text
+OPENWEATHER_API_KEY=your_api_key_here
+```
+
+## Run
+
+Run the program with:
+
+```bash
+python main.py
+```
+
+Enter a city when prompted to view its current weather.
