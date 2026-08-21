@@ -1,6 +1,7 @@
 import requests
 import os
 from dotenv import load_dotenv
+import streamlit as st
 
 # Load API key from .env file
 load_dotenv()
@@ -32,15 +33,24 @@ def get_weather(city):
     humidity = data["main"]["humidity"]
     description = data["weather"][0]["description"]
     
-    # 6. Print
-    print(f"\nWeather for {city_name}:")
-    print(f"Temperature: {temp}°C")
-    print(f"Humidity: {humidity}%")
-    print(f"Description: {description.capitalize()}")
+    # Return instead of print now
+    return city_name, temp, humidity, description
 
 def main():
-    city = input("Enter the city you want the weather for: ")
-    get_weather(city)
+    st.title("Welcome to the Weather App!")
+    city = st.text_input("Enter the city you want the weather for:")
+
+    if st.button("Get Weather") and city:
+        city_name, temp, humidity, description = get_weather(city)
+
+        st.subheader(f"Weather for {city_name}")
+
+        temperature_column, humidity_column = st.columns(2)
+
+        temperature_column.metric("Temperature", f"{temp}°C")
+        humidity_column.metric("Humidity", f"{humidity}%")
+
+        st.write(f"**Description:** {description.title()}")
 
 if __name__ == "__main__":
     main()
