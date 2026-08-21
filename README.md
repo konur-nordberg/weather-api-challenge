@@ -21,7 +21,7 @@ OPENWEATHER_API_KEY=your_api_key_here
 Run the program with:
 
 ```bash
-python main.py
+streamlit run main.py
 ```
 
 Enter a city when prompted to view its current weather.
