@@ -4,10 +4,12 @@ This program asks the user for a city and displays its current temperature, humi
 
 ## Setup
 
+Python Version: 3.10
+
 Install the required packages:
 
 ```bash
-pip install requests python-dotenv
+pip install -r requirements.txt
 ```
 
 Create a `.env` file and add your API key:
